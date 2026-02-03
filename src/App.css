@@ -1,0 +1,234 @@
+/* App.css - минимальные стили */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Уведомления */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+}
+
+.notification-error {
+  background: #e74c3c;
+}
+
+.notification-success {
+  background: #2ecc71;
+}
+
+.notification-warning {
+  background: #f39c12;
+}
+
+.notification-info {
+  background: #3498db;
+}
+
+/* Контейнеры */
+.wheel-container,
+.history-panel {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Анимации для уведомлений */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Стили для новых элементов */
+
+/* Счетчик попыток */
+.attempts-counter {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+}
+
+.attempts-label {
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.attempts-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2ecc71;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 25px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.attempts-value.zero {
+  color: #e74c3c;
+}
+
+/* Сообщение об отсутствии попыток */
+.no-attempts-message {
+  background: rgba(231, 76, 60, 0.1);
+  border: 2px solid #e74c3c;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.no-attempts-message p {
+  color: #e74c3c;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.no-attempts-message .hint {
+  color: #ff7675;
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+/* Счетчик истории */
+.history-counter {
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(236, 240, 241, 0.5);
+}
+
+.history-counter.full {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid #f39c12;
+}
+
+.history-counter.full small {
+  color: #d35400;
+  font-weight: bold;
+}
+
+.history-counter small {
+  color: #7f8c8d;
+  font-size: 0.85rem;
+}
+
+.history-info {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.history-info small {
+  color: #95a5a6;
+  font-size: 0.8rem;
+}
+
+/* Заголовок колеса */
+.wheel-container h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  .app {
+    gap: 20px;
+  }
+  
+  .wheel-container h1 {
+    font-size: 2rem;
+  }
+  
+  .attempts-counter {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .notification {
+    left: 20px;
+    right: 20px;
+    max-width: calc(100% - 40px);
+  }
+  
+  .wheel-container,
+  .history-panel {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wheel-container h1 {
+    font-size: 1.8rem;
+  }
+  
+  .attempts-value {
+    font-size: 1.3rem;
+    padding: 6px 12px;
+  }
+}
